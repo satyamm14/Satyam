@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASK Description and PEAS Analysis Tables</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #ddd;
+        }
+        
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e8f4f8;
+        }
+        
+        .topic-name {
+            font-weight: bold;
+            color: #2c3e50;
+            background-color: #ecf0f1;
+        }
+        
+        .justification {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 3px;
+        }
+        
+        .break-row {
+            page-break-inside: avoid;
+        }
+        
+        @media print {
+            body { margin: 0; }
+            table { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <h1>TASK Description and PEAS Analysis Tables</h1>
+    
+    <h2>Table 1: TASK Environment Description</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Topic</th>
+                <th>Observable</th>
+                <th>Deterministic</th>
+                <th>Episodic</th>
+                <th>Static</th>
+                <th>Discrete</th>
+                <th>Single-Agent</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="break-row">
+                <td class="topic-name">Shopping for used AI books on the Internet</td>
+                <td>Partially Observable<br><span class="justification">Web content changes, some info hidden</span></td>
+                <td>Stochastic<br><span class="justification">Prices fluctuate, availability uncertain</span></td>
+                <td>Episodic<br><span class="justification">Each search session independent</span></td>
+                <td>Dynamic<br><span class="justification">Inventory and prices change constantly</span></td>
+                <td>Discrete<br><span class="justification">Discrete search results and purchases</span></td>
+                <td>Multi-Agent<br><span class="justification">Competing with other buyers</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Playing a tennis match</td>
+                <td>Fully Observable<br><span class="justification">Complete view of court and players</span></td>
+                <td>Stochastic<br><span class="justification">Ball bounces and opponent moves unpredictable</span></td>
+                <td>Episodic<br><span class="justification">Each point is independent</span></td>
+                <td>Dynamic<br><span class="justification">Continuous player movement</span></td>
+                <td>Continuous<br><span class="justification">Continuous ball trajectory and movement</span></td>
+                <td>Multi-Agent<br><span class="justification">Two players competing</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Performing a high jump</td>
+                <td>Fully Observable<br><span class="justification">Clear view of bar and approach</span></td>
+                <td>Deterministic<br><span class="justification">Physics laws govern trajectory</span></td>
+                <td>Episodic<br><span class="justification">Each jump attempt independent</span></td>
+                <td>Static<br><span class="justification">Bar height and conditions fixed</span></td>
+                <td>Continuous<br><span class="justification">Continuous body movement and trajectory</span></td>
+                <td>Single-Agent<br><span class="justification">Individual performance</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Knitting a sweater</td>
+                <td>Fully Observable<br><span class="justification">Can see all stitches and progress</span></td>
+                <td>Deterministic<br><span class="justification">Following pattern produces predictable results</span></td>
+                <td>Sequential<br><span class="justification">Each stitch depends on previous ones</span></td>
+                <td>Static<br><span class="justification">Materials and pattern don't change</span></td>
+                <td>Discrete<br><span class="justification">Discrete stitches and pattern steps</span></td>
+                <td>Single-Agent<br><span class="justification">Individual craft activity</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Bidding on an item at an auction</td>
+                <td>Partially Observable<br><span class="justification">Don't know other bidders' strategies</span></td>
+                <td>Stochastic<br><span class="justification">Unpredictable bidding behavior</span></td>
+                <td>Episodic<br><span class="justification">Each auction independent</span></td>
+                <td>Dynamic<br><span class="justification">Bids change rapidly during auction</span></td>
+                <td>Discrete<br><span class="justification">Discrete bid amounts</span></td>
+                <td>Multi-Agent<br><span class="justification">Multiple bidders competing</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Practicing tennis against a wall</td>
+                <td>Fully Observable<br><span class="justification">Clear view of ball and wall</span></td>
+                <td>Stochastic<br><span class="justification">Ball bounces vary slightly</span></td>
+                <td>Sequential<br><span class="justification">Each hit depends on previous trajectory</span></td>
+                <td>Static<br><span class="justification">Wall position fixed</span></td>
+                <td>Continuous<br><span class="justification">Continuous ball movement</span></td>
+                <td>Single-Agent<br><span class="justification">Solo practice activity</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Exploring the subsurface oceans</td>
+                <td>Partially Observable<br><span class="justification">Limited visibility, unknown terrain</span></td>
+                <td>Stochastic<br><span class="justification">Currents and conditions unpredictable</span></td>
+                <td>Sequential<br><span class="justification">Exploration builds on previous discoveries</span></td>
+                <td>Dynamic<br><span class="justification">Ocean conditions change</span></td>
+                <td>Continuous<br><span class="justification">Continuous movement and depth</span></td>
+                <td>Single-Agent<br><span class="justification">Individual exploration mission</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Playing soccer</td>
+                <td>Fully Observable<br><span class="justification">Full field visibility</span></td>
+                <td>Stochastic<br><span class="justification">Player actions and ball bounces unpredictable</span></td>
+                <td>Sequential<br><span class="justification">Game flow is continuous</span></td>
+                <td>Dynamic<br><span class="justification">Constant player movement</span></td>
+                <td>Continuous<br><span class="justification">Continuous ball and player positions</span></td>
+                <td>Multi-Agent<br><span class="justification">Two teams competing</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Automated Car Driver</td>
+                <td>Partially Observable<br><span class="justification">Limited sensor range, blind spots</span></td>
+                <td>Stochastic<br><span class="justification">Unpredictable traffic and weather</span></td>
+                <td>Sequential<br><span class="justification">Driving decisions build on previous states</span></td>
+                <td>Dynamic<br><span class="justification">Traffic conditions constantly change</span></td>
+                <td>Continuous<br><span class="justification">Continuous speed and position</span></td>
+                <td>Multi-Agent<br><span class="justification">Multiple vehicles on road</span></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h2>Table 2: PEAS Analysis</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Topic</th>
+                <th>Performance Measure</th>
+                <th>Environment</th>
+                <th>Actuators</th>
+                <th>Sensors</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="break-row">
+                <td class="topic-name">Shopping for used AI books on the Internet</td>
+                <td>Price optimization, Book quality, Delivery time, Search efficiency, User satisfaction<br><span class="justification">Success measured by finding best deals quickly</span></td>
+                <td>Web browsers, E-commerce sites, Book databases, Payment systems, User reviews<br><span class="justification">Digital marketplace with changing inventory</span></td>
+                <td>Keyboard input, Mouse clicks, Touch screen, Voice commands, Payment processing<br><span class="justification">User interface interactions</span></td>
+                <td>Visual display, Search results, Price comparisons, User reviews, Recommendation algorithms<br><span class="justification">Information gathering tools</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Playing a tennis match</td>
+                <td>Points won, Games won, Sets won, Shot accuracy, Movement efficiency, Endurance<br><span class="justification">Scoring system determines match outcome</span></td>
+                <td>Tennis court, Net, Ball, Opponent, Weather conditions, Court surface<br><span class="justification">Physical court with specific dimensions</span></td>
+                <td>Racket swings, Body movements, Footwork, Running, Serving motion<br><span class="justification">Physical movements and racket control</span></td>
+                <td>Visual tracking, Ball position, Opponent movement, Court boundaries, Body proprioception<br><span class="justification">Sensory input for game awareness</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Performing a high jump</td>
+                <td>Height cleared, Technique form, Approach consistency, Success rate, Personal best achievement<br><span class="justification">Maximum height achieved is primary goal</span></td>
+                <td>High jump pit, Crossbar, Runway, Landing mat, Weather conditions<br><span class="justification">Athletic facility with standardized equipment</span></td>
+                <td>Leg muscles, Arm swing, Body rotation, Takeoff mechanics, Landing control<br><span class="justification">Precise body control and timing</span></td>
+                <td>Visual depth perception, Body position awareness, Speed sensors, Balance feedback, Distance measurement<br><span class="justification">Spatial and kinesthetic awareness</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Knitting a sweater</td>
+                <td>Pattern accuracy, Stitch consistency, Completion time, Yarn usage efficiency, Final garment quality<br><span class="justification">Quality and accuracy of finished garment</span></td>
+                <td>Knitting needles, Yarn, Pattern instructions, Workspace, Lighting conditions<br><span class="justification">Crafting workspace with materials</span></td>
+                <td>Hand movements, Finger dexterity, Needle manipulation, Yarn tension control<br><span class="justification">Manual dexterity and tool control</span></td>
+                <td>Visual pattern reading, Tactile yarn feel, Stitch counting, Tension monitoring, Progress tracking<br><span class="justification">Visual and tactile feedback</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Bidding on an item at an auction</td>
+                <td>Winning probability, Price paid, Profit margin, Bidding speed, Strategic positioning<br><span class="justification">Acquiring item at optimal price</span></td>
+                <td>Auction house, Other bidders, Auctioneer, Item display, Bidding platform<br><span class="justification">Competitive bidding environment</span></td>
+                <td>Bid gestures, Paddle raising, Voice commands, Electronic bidding, Payment processing<br><span class="justification">Bidding actions and payments</span></td>
+                <td>Visual item inspection, Price displays, Competitor behavior, Auctioneer cues, Time remaining<br><span class="justification">Market information gathering</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Practicing tennis against a wall</td>
+                <td>Shot consistency, Ball control, Technique improvement, Endurance building, Accuracy development<br><span class="justification">Skill development and consistency</span></td>
+                <td>Wall surface, Ball, Racket, Practice area, Ground surface<br><span class="justification">Simple practice setup with wall</span></td>
+                <td>Racket swings, Body positioning, Footwork, Ball striking, Movement patterns<br><span class="justification">Repetitive stroke mechanics</span></td>
+                <td>Visual ball tracking, Wall rebound analysis, Body position feedback, Timing sensors, Impact sound<br><span class="justification">Feedback for technique refinement</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Exploring the subsurface oceans</td>
+                <td>Area coverage, Scientific discoveries, Sample collection, Data gathering, Safety maintenance<br><span class="justification">Scientific knowledge and exploration success</span></td>
+                <td>Ocean depths, Marine life, Geological formations, Water pressure, Temperature variations<br><span class="justification">Deep ocean environment</span></td>
+                <td>Propulsion systems, Robotic arms, Sample collectors, Navigation thrusters, Communication equipment<br><span class="justification">Underwater vehicle controls</span></td>
+                <td>Sonar mapping, Pressure sensors, Temperature gauges, Camera systems, Chemical analyzers<br><span class="justification">Environmental monitoring systems</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Playing soccer</td>
+                <td>Goals scored, Passes completed, Ball possession, Match outcome, Team coordination<br><span class="justification">Team performance and match victory</span></td>
+                <td>Soccer field, Ball, Goal posts, Teammates, Opponents, Weather conditions<br><span class="justification">Athletic field with team dynamics</span></td>
+                <td>Leg kicks, Body movements, Running, Jumping, Ball control, Heading<br><span class="justification">Athletic movements and ball control</span></td>
+                <td>Visual field awareness, Ball tracking, Player positions, Goal detection, Tactical communication<br><span class="justification">Game state awareness</span></td>
+            </tr>
+            <tr class="break-row">
+                <td class="topic-name">Automated Car Driver</td>
+                <td>Safety record, Fuel efficiency, Travel time, Passenger comfort, Traffic law compliance<br><span class="justification">Safe and efficient transportation</span></td>
+                <td>Roads, Traffic signals, Other vehicles, Pedestrians, Weather conditions, Road infrastructure<br><span class="justification">Complex traffic environment</span></td>
+                <td>Steering wheel, Accelerator, Brakes, Turn signals, Horn, Transmission control<br><span class="justification">Vehicle control mechanisms</span></td>
+                <td>Cameras, Radar, Lidar, GPS, Speed sensors, Proximity detectors, Traffic sign recognition<br><span class="justification">Environmental perception systems</span></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
