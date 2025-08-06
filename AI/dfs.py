@@ -1,5 +1,5 @@
 def dfs_path(adj_matrix, start, goal, visited=None, path=None):
-
+    
     if visited is None:
         visited = set()
     if path is None:
